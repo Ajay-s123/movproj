@@ -48,20 +48,19 @@ export default function Movies() {
       </header>
 
       <main className="movies-main">
-        {/* Hero banner - uses wide backdrop image like Netflix */}
+        {/* Hero banner - use this movie's backdrop so title and image match */}
         <section className="movies-hero">
           <div className="movies-hero-backdrop">
             <img
-              src={HERO_MOVIE.poster || `https://picsum.photos/seed/hero/1920/800`}
+              className="movies-hero-backdrop-img"
+              src={HERO_MOVIE.poster || 'https://picsum.photos/seed/moviebox-hero/1920/800'}
               alt=""
               onError={(e) => {
-                e.target.style.display = 'none'
-                e.target.nextElementSibling?.style.display = 'block'
+                const img = e.target
+                if (img.dataset.fallbackUsed) return
+                img.dataset.fallbackUsed = '1'
+                img.src = 'https://picsum.photos/seed/moviebox-hero/1920/800'
               }}
-            />
-            <div
-              className="movies-hero-backdrop-fallback"
-              style={{ display: 'none', backgroundImage: `url(https://picsum.photos/seed/hero2/1920/800)` }}
             />
           </div>
           <div className="movies-hero-shade" />
